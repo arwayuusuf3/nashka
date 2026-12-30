@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy birthday, Nashat</title>
+<meta name="claude:search" content="A purple birthday website with a loading heart, a countdown, a cake with candles to blow out, a birthday letter, Arabic duas and a photo gallery.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe4fb;--card:#fbf7ff;--ink:#3b1264;--rose:#8b3fd1;--gold:#b8903f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:300 1.05rem/1.7 Jost,sans-serif;text-align:center}
+h1,h2{font-family:"Bodoni Moda",Didot,serif;font-weight:500;line-height:1.08}
+h1{font-size:clamp(3rem,14vw,7rem);font-style:italic}
+h2{font-size:2rem;margin-bottom:1.5rem}
+section{max-width:56rem;margin:auto;padding:3.5rem 1.25rem}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.25rem}
+.cake{margin-top:2rem;width:15rem}
+.candles{display:flex;justify-content:space-around;padding:0 2rem}
+.candle{width:.6rem;height:3.5rem;background:repeating-linear-gradient(45deg,var(--gold) 0 4px,#fff 4px 8px);position:relative}
+.candle::before{content:"";position:absolute;bottom:105%;left:-3px;width:12px;height:20px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff6b0,#ff9d2e);box-shadow:0 0 18px 6px #ffb34788;animation:f .7s infinite alternate}
+.out .candle::before{display:none}
+@keyframes f{to{transform:scale(.85,1.12)}}
+.tier{height:4rem;background:var(--rose);border-radius:8px 8px 0 0;border-top:12px solid var(--card)}
+.plate{height:4px;background:var(--gold);margin:0 -1.5rem}
+button{font:500 1rem Jost,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg);border:1px solid var(--gold);border-radius:99px;padding:.8rem 2rem}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.letter{background:var(--card);padding:2.5rem 1.5rem;outline:1px solid var(--gold);outline-offset:-10px;text-align:left}
+.letter p+p{margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.9rem}
+.grid button{aspect-ratio:3/4;padding:5px;background:var(--card);border-radius:99px 99px 6px 6px;overflow:hidden;color:var(--rose)}
+.grid img,.grid span{width:100%;height:100%;object-fit:cover;border-radius:99px 99px 3px 3px;display:grid;place-items:center}
+ul{list-style:none;padding:0}
+li{padding:1rem 0;border-bottom:1px solid var(--gold);font:italic 1.25rem "Bodoni Moda",serif}
+dialog{margin:auto;border:0;background:none;max-width:95vw}
+dialog img{max-width:90vw;max-height:80vh;display:block;margin-bottom:1rem}
+dialog::backdrop{background:#1c0833ee}
+.petal{position:fixed;top:-20px;width:14px;height:18px;background:var(--rose);border-radius:80% 0;pointer-events:none;animation:d 4s linear forwards}
+@keyframes d{to{transform:translate(40px,110vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.petal{display:none}}
+body{background:linear-gradient(160deg,#efe4fb,#dcc4f6,#f6effd) fixed}
+h1{font-family:"Great Vibes",cursive;font-style:normal;background:linear-gradient(90deg,#4c1d95,#a855f7,#b8903f,#4c1d95);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding:.1em}
+@keyframes shine{to{background-position:300%}}
+.ar{font-family:Amiri,serif;font-size:1.8rem;line-height:2;color:var(--rose);text-align:center}
+.float{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.grid button{transition:transform .3s}.grid button:hover{transform:translateY(-8px) rotate(2deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row{display:flex;flex-wrap:wrap;gap:1rem}.row>div{flex:1 1 14rem}.h-100{height:100%}.rounded-4{border-radius:1rem}.shadow{box-shadow:0 8px 24px #0002}.text-center{text-align:center!important}
+p+p{margin-top:.6rem}dialog{color:inherit}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1 id="title"></h1>
+<p id="day"></p>
+<p class="ar float" dir="rtl" lang="ar">✨ كل عام وأنتِ بخير ✨</p>
+<p>Make a wish first. Then blow out your candles.</p>
+<div class="cake" id="cake"><div class="candles"><i class="candle"></i><i class="candle"></i><i class="candle"></i></div><div class="tier"></div><div class="plate"></div></div>
+<button id="blow">Blow out the candles</button>
+</section>
+<section><div class="letter"><h2>To my favourite person</h2>
+<p>Happy birthday! You’re the one I call with good news, bad news and no news at all.</p>
+<p>Thank you for every laugh, every late-night talk and every time you stayed. I hope this year is as kind to you as you’ve been to me.</p>
+<p>You have a way of making ordinary days feel special. I am so lucky to have a friend like you.</p>
+<p>May this new year bring you joy, good health and every dream you’ve been praying for.</p>
+<p>Some people come into our lives and quietly change everything. You did that. You turned ordinary afternoons into stories I will tell for years, and hard days into days I could get through. When I look at our pictures, I remember how it felt to be there with you: safe, happy and completely myself.</p>
+<p>I pray that your heart stays soft, your steps stay guided and your dreams find their way to you. May you always be surrounded by people who love you the way you deserve. Wherever life takes us, you will always have a place in my duas.</p>
+<p class="ar" dir="rtl" lang="ar">اللهم احفظها وأسعدها وبارك لها في عمرها</p>
+<p id="sign"></p></div></section>
+<section><h2 class="float">A little prayer for you 💜</h2><div class="row g-3"><div class="col-md-4"><div class="letter h-100 rounded-4 shadow text-center"><p class="ar" dir="rtl" lang="ar">بارك الله فيكِ</p><p>May Allah bless you in all you do.</p></div></div><div class="col-md-4"><div class="letter h-100 rounded-4 shadow text-center"><p class="ar" dir="rtl" lang="ar">أسعدكِ الله دائماً</p><p>May Allah keep you happy, always.</p></div></div><div class="col-md-4"><div class="letter h-100 rounded-4 shadow text-center"><p class="ar" dir="rtl" lang="ar">حفظكِ الله ورعاكِ</p><p>May Allah protect you and care for you.</p></div></div></div></section>
+<section><h2>Us, in pictures</h2><div class="grid" id="grid"></div></section>
+<section><h2>Why I adore you</h2><ul><li>Your laugh fixes bad days</li><li>You tell me the truth, gently</li><li>You remember the little things</li><li>Life is more fun beside you</li><li>You believe in me when I don’t</li><li>Your heart is kind to everyone</li><li>With you, I can be myself</li></ul></section>
+<section><h2 class="float">Forever my friend 🌷</h2><p class="ar" dir="rtl" lang="ar">الصديقة الصالحة نعمة من الله</p><p>A good friend is a blessing from Allah, and you are one of mine. Happy birthday, Nashat.</p></section>
+<dialog id="box"><img id="big" alt="Our memory"><button onclick="box.close()">Close</button></dialog>
+<script>
+// Edit these three
+const NAME="Nashat Farhan Ahmed", FROM="your best friend";
+const DATE="Princess of January 👑 1/1/2027";
+const PHOTOS=Array.from({length:26},(_,i)=>"p"+(i+1)+".jpg");
+title.textContent="Happy birthday, "+NAME;
+day.textContent=DATE;
+sign.textContent="With all my love, "+FROM;
+const total=PHOTOS.length||12;
+for(let i=0;i<total;i++){
+  const b=document.createElement("button"), src=PHOTOS[i];
+  if(src){const im=new Image();im.src=src;im.alt="Memory "+(i+1);b.append(im);b.onclick=()=>{big.src=src;box.showModal()}}
+  else{b.innerHTML="<span>Photo "+(i+1)+"</span>";b.disabled=true}
+  grid.append(b);
+}
+blow.onclick=()=>{
+  const lit=!cake.classList.toggle("out");
+  blow.textContent=lit?"Blow out the candles":"Light them again";
+  if(lit)return;
+  for(let i=0;i<40;i++){const p=document.createElement("i");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.animationDelay=Math.random()*2+"s";document.body.append(p);setTimeout(()=>p.remove(),6500)}
+};
+</script>
+<style>
+.screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;padding:1rem;background:radial-gradient(circle,#f8efff,#d9bdf7);overflow:auto}
+.beat{font-size:5rem;animation:beat .9s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.bar{width:min(20rem,80vw);height:8px;background:#fff;border-radius:9px}
+.bar i{display:block;height:100%;width:0;background:#6d28d9;border-radius:9px}
+.time{display:flex;gap:.6rem}
+.time div{background:#3b1264;color:#fff;border-radius:14px;padding:.8rem;min-width:4.3rem;box-shadow:0 0 20px #a855f7}
+.time b{display:block;font-size:2rem}
+.pola{position:fixed;width:clamp(55px,10vw,120px);aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-bottom-width:20px;box-shadow:0 8px 20px #0004;pointer-events:none;animation:float 3s ease-in-out infinite alternate}
+.fall{position:fixed;top:-40px;z-index:1001;pointer-events:none;animation:d 6s linear forwards}
+.show{animation:up 1s both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+</style>
+<div class="screen" id="count" style="z-index:999">
+<h1>Her Special Day</h1><p>Happy New Year and Happy Birthday, Princess of January 👑<br>1/1/2027</p><h2 id="type"></h2>
+<div class="time"><div><b id="dd">00</b>Days</div><div><b id="hh">00</b>Hours</div><div><b id="mm">00</b>Min</div><div><b id="ss">00</b>Sec</div></div>
+<button id="gift">✨ Open her gift ✨</button>
+</div>
+<div class="screen" id="load"><div class="beat">💜</div><h2>Preparing something special for you…</h2><div class="bar"><i id="fill"></i></div><p id="pct">0%</p></div>
+<script>
+const TARGET="2027-01-01T00:00:00";
+let n=0;
+const t=setInterval(()=>{n+=2;fill.style.width=pct.textContent=n+"%";if(n>=100){clearInterval(t);load.remove();write()}},60);
+function write(){const text="is coming, Nashat 💜";let i=0;const w=setInterval(()=>{type.textContent=Array.from(text).slice(0,++i).join("");if(i>=Array.from(text).length)clearInterval(w)},110)}
+function tick(){let s=Math.max(0,Math.floor((new Date(TARGET)-Date.now())/1000));
+[[dd,86400],[hh,3600],[mm,60],[ss,1]].forEach(([el,u])=>{el.textContent=String(Math.floor(s/u)).padStart(2,"0");s%=u})}
+tick();setInterval(tick,1000);
+gift.onclick=()=>count.remove();
+PHOTOS.slice(0,6).forEach((src,i)=>{const p=new Image();p.src=src;p.className="pola";p.alt="";
+p.style[i%2?"right":"left"]="2vw";p.style.top=(8+Math.floor(i/2)*30)+"vh";p.style.rotate=(i%2?7:-7)+"deg";count.append(p)});
+setInterval(()=>{const h=document.createElement("span");h.className="fall";h.textContent=["💜","🌸","✨"][Math.floor(Math.random()*3)];h.style.left=Math.random()*95+"vw";document.body.append(h);setTimeout(()=>h.remove(),6000)},600);
+const see=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");see.unobserve(e.target)}}));
+document.querySelectorAll("section h2,section p,section li").forEach(el=>see.observe(el));
+</script>
+</body>
+</html>
